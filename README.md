@@ -1,4 +1,4 @@
-# arm-standard
+# arm-a-profile
 
 Use this package when you need instructions that only ARM processors have: reading the generic timer's frequency and its physical and virtual counters, and the event instructions WFE, WFI, SEV and SEVL for low-power waiting between cores. Start from `CPU.ARM.Register`, `CPU.ARM.Timestamp` or `CPU.ARM.Event`. For portable primitives such as barriers, spin hints and plain timestamp reads, use `CPU` from swift-cpu, which this package re-exports. On x86, use swift-x86-standard.
 
