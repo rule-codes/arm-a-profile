@@ -1,9 +1,9 @@
-extension CPU.ARM {
+extension ARM.A.Profile {
 
     public enum Event {}
 }
 
-extension CPU.ARM.Event {
+extension ARM.A.Profile.Event {
 
     public static var wait: Wait { Wait() }
 

@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "ARM Standard",
-            targets: ["ARM Standard"]
+            name: "ARM A Profile",
+            targets: ["ARM A Profile"]
         )
     ],
     dependencies: [
@@ -27,7 +27,7 @@ let package = Package(
             dependencies: []
         ),
         .target(
-            name: "ARM Standard",
+            name: "ARM A Profile",
             dependencies: [
                 .target(name: "ARM Shims"),
                 .product(name: "CPU", package: "cpu"),
@@ -35,9 +35,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "ARM Standard Tests",
+            name: "ARM A Profile Tests",
             dependencies: [
-                .target(name: "ARM Standard")
+                .target(name: "ARM A Profile")
             ]
         ),
     ],

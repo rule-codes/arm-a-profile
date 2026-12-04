@@ -1,6 +1,6 @@
 public import ARM_Shims
 
-extension CPU.ARM.Event {
+extension ARM.A.Profile.Event {
 
     public struct Send: Sendable {
         @usableFromInline
@@ -8,7 +8,7 @@ extension CPU.ARM.Event {
     }
 }
 
-extension CPU.ARM.Event.Send {
+extension ARM.A.Profile.Event.Send {
 
     @inline(always)
     public func callAsFunction() {

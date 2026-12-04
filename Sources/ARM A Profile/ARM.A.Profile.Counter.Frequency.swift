@@ -1,6 +1,6 @@
 public import Binary
 
-extension CPU.ARM.Counter {
+extension ARM.A.Profile.Counter {
 
     public struct Frequency: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
@@ -24,7 +24,7 @@ extension CPU.ARM.Counter {
     }
 }
 
-extension CPU.ARM.Counter.Frequency {
+extension ARM.A.Profile.Counter.Frequency {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
 
@@ -32,4 +32,4 @@ extension CPU.ARM.Counter.Frequency {
     }
 }
 
-extension CPU.ARM.Counter.Frequency: Binary.Serializable {}
+extension ARM.A.Profile.Counter.Frequency: Binary.Serializable {}

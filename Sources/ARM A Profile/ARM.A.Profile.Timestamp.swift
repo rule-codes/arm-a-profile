@@ -1,9 +1,9 @@
-extension CPU.ARM {
+extension ARM.A.Profile {
 
     public enum Timestamp {}
 }
 
-extension CPU.ARM.Timestamp {
+extension ARM.A.Profile.Timestamp {
 
     public static var read: Read { Read() }
 }

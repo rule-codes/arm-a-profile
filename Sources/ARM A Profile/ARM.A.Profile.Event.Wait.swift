@@ -1,6 +1,6 @@
 public import ARM_Shims
 
-extension CPU.ARM.Event {
+extension ARM.A.Profile.Event {
 
     public struct Wait: Sendable {
         @usableFromInline
@@ -8,7 +8,7 @@ extension CPU.ARM.Event {
     }
 }
 
-extension CPU.ARM.Event.Wait {
+extension ARM.A.Profile.Event.Wait {
 
     @inline(always)
     public func callAsFunction() {

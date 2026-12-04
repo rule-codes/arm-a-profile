@@ -1,24 +1,24 @@
 public import ARM_Shims
 
-extension CPU.ARM {
+extension ARM.A.Profile {
 
     public enum Register {}
 }
 
-extension CPU.ARM.Register {
+extension ARM.A.Profile.Register {
 
     @inline(always)
-    public static func frequency() -> CPU.ARM.Counter.Frequency {
+    public static func frequency() -> ARM.A.Profile.Counter.Frequency {
         .init(swift_arm_register_read_v1(System.frequency.rawValue))
     }
 
     @inline(always)
-    public static func physical() -> CPU.ARM.Counter.Value {
+    public static func physical() -> ARM.A.Profile.Counter.Value {
         .init(swift_arm_register_read_v1(System.physical.rawValue))
     }
 
     @inline(always)
-    public static func virtual() -> CPU.ARM.Counter.Value {
+    public static func virtual() -> ARM.A.Profile.Counter.Value {
         .init(swift_arm_register_read_v1(System.virtual.rawValue))
     }
 }

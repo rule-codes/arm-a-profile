@@ -1,6 +1,6 @@
 public import ARM_Shims
 
-extension CPU.ARM.Timestamp {
+extension ARM.A.Profile.Timestamp {
 
     public struct Read: Sendable {
         @usableFromInline
@@ -8,7 +8,7 @@ extension CPU.ARM.Timestamp {
     }
 }
 
-extension CPU.ARM.Timestamp.Read {
+extension ARM.A.Profile.Timestamp.Read {
 
     @inline(always)
     public func physical() -> CPU.Timestamp {
