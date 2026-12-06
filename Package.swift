@@ -39,7 +39,8 @@ let package = Package(
         .testTarget(
             name: "ARM A Profile Tests",
             dependencies: [
-                .target(name: "ARM A Profile")
+                .target(name: "ARM A Profile"),
+                .product(name: "Binary", package: "binary"),
             ]
         ),
     ],
