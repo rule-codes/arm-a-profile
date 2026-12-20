@@ -4,7 +4,7 @@
     import Testing
 
     extension Allocations {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `ARM.A.Profile.Event.Send sends an event`() {
             let send = ARM.A.Profile.Event.send
             Self.record("ARM.A.Profile.Event.Send.callAsFunction()", expected: 0) { Benchmark.consume(send()) }
