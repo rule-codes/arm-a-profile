@@ -20,3 +20,6 @@ extension ARM.AProfile.Event.Send {
         swift_arm_event_send_local_v1()
     }
 }
+
+extension ARM.AProfile.Event.Send: Swift.Equatable {}
+extension ARM.AProfile.Event.Send: Swift.Hashable {}

@@ -2,7 +2,7 @@ public import Binary
 
 extension ARM.AProfile.Counter {
 
-    public struct Value: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
+    public struct Value: Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt64
 
         @inlinable

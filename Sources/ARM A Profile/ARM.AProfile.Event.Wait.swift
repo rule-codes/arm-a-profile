@@ -20,3 +20,6 @@ extension ARM.AProfile.Event.Wait {
         swift_arm_event_wait_interrupt_v1()
     }
 }
+
+extension ARM.AProfile.Event.Wait: Swift.Equatable {}
+extension ARM.AProfile.Event.Wait: Swift.Hashable {}

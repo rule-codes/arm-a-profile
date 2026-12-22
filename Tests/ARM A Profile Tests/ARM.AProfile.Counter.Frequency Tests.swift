@@ -1,15 +1,11 @@
+import ARM_A_Profile
 import Testing
 
-@testable import ARM_A_Profile
+@Suite struct `ARM.AProfile.Counter.Frequency Tests` {
+    @Test func `preserves its raw frequency`() {
+        let frequency = ARM.AProfile.Counter.Frequency(24_000_000)
 
-enum `ARM.AProfile.Counter.Frequency Tests` {}
-
-extension `ARM.AProfile.Counter.Frequency Tests` {
-    @Suite struct Test {
-        @Test func `preserves its raw frequency`() {
-            let frequency = ARM.AProfile.Counter.Frequency(24_000_000)
-
-            #expect(frequency.rawValue == 24_000_000)
-        }
+        #expect(frequency.rawValue == 24_000_000)
+        #expect(ARM.AProfile.Counter.Frequency(rawValue: 24_000_000) == frequency)
     }
 }

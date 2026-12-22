@@ -15,3 +15,6 @@ extension ARM.AProfile.Timestamp.Read {
         .init(swift_arm_timestamp_physical_v1())
     }
 }
+
+extension ARM.AProfile.Timestamp.Read: Swift.Equatable {}
+extension ARM.AProfile.Timestamp.Read: Swift.Hashable {}

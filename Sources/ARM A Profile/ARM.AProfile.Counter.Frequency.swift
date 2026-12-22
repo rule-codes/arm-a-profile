@@ -2,7 +2,7 @@ public import Binary
 
 extension ARM.AProfile.Counter {
 
-    public struct Frequency: Sendable, Hashable, RawRepresentable, Comparable,
+    public struct Frequency: Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
     {
         public var rawValue: UInt64
