@@ -1,9 +1,43 @@
 # arm-a-profile
 
-Use this package when you need instructions that only ARM processors have: reading the generic timer's frequency and its physical and virtual counters, and the event instructions WFE, WFI, SEV and SEVL for low-power waiting between cores. Start from `ARM.A.Profile.Register`, `ARM.A.Profile.Timestamp` or `ARM.A.Profile.Event`. For portable primitives such as barriers, spin hints and plain timestamp reads, use `CPU` from cpu, which this package re-exports. On x86, use intel-sdm.
+Use this package when you need instructions that only ARM processors have: reading the generic timer's frequency and its physical and virtual counters, and the event instructions WFE, WFI, SEV and SEVL for low-power waiting between cores.
 
-## Laws
+Class: standard.
 
-- The package builds on every architecture. Off ARM, `ARM.A.Profile.Register.frequency()`, `ARM.A.Profile.Register.physical()`, `ARM.A.Profile.Register.virtual()` and `ARM.A.Profile.Timestamp.Read.physical()` return 0, and `ARM.A.Profile.Event.Wait` and `ARM.A.Profile.Event.Send` do nothing.
-- Counter reads issue no barrier, so the processor may read the counter earlier or later than the code around the call.
-- An `ARM.A.Profile.Counter.Frequency` or `ARM.A.Profile.Counter.Value` serializes as its eight raw bytes.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/arm-a-profile", branch: "main")`
+- `.product(name: "ARM A Profile", package: "arm-a-profile")`
+
+## Products
+
+- `ARM A Profile` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ARM_A_Profile
+
+- `ARM.A` (enum)
+- `ARM.A.Profile` (enum)
+- `ARM.A.Profile.Counter` (enum)
+- `ARM.A.Profile.Counter.Frequency` (struct)
+- `ARM.A.Profile.Counter.Value` (struct)
+- `ARM.A.Profile.Crypto` (enum)
+- `ARM.A.Profile.Event` (enum)
+- `ARM.A.Profile.Event.Send` (struct)
+- `ARM.A.Profile.Event.Wait` (struct)
+- `ARM.A.Profile.Register` (enum)
+- `ARM.A.Profile.Register.System` (struct)
+- `ARM.A.Profile.Timestamp` (enum)
+- `ARM.A.Profile.Timestamp.Read` (struct)
+- `ARM.A.Profile.Vector` (enum)
