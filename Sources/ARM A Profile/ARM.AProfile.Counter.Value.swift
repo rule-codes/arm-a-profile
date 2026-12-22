@@ -1,6 +1,6 @@
 public import Binary
 
-extension ARM.A.Profile.Counter {
+extension ARM.AProfile.Counter {
 
     public struct Value: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt64
@@ -22,4 +22,4 @@ extension ARM.A.Profile.Counter {
     }
 }
 
-extension ARM.A.Profile.Counter.Value: Binary.Serializable {}
+extension ARM.AProfile.Counter.Value: Binary.Serializable {}

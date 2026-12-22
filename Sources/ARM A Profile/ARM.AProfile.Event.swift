@@ -1,9 +1,9 @@
-extension ARM.A.Profile {
+extension ARM.AProfile {
 
     public enum Event {}
 }
 
-extension ARM.A.Profile.Event {
+extension ARM.AProfile.Event {
 
     public static var wait: Wait { Wait() }
 

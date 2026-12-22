@@ -1,9 +1,9 @@
-extension ARM.A.Profile {
+extension ARM.AProfile {
 
     public enum Timestamp {}
 }
 
-extension ARM.A.Profile.Timestamp {
+extension ARM.AProfile.Timestamp {
 
     public static var read: Read { Read() }
 }

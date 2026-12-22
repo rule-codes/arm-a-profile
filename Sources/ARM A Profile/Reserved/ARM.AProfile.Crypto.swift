@@ -1,4 +1,4 @@
-extension ARM.A.Profile {
+extension ARM.AProfile {
 
     public enum Crypto {}
 }

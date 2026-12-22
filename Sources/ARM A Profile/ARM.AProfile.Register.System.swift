@@ -1,4 +1,4 @@
-extension ARM.A.Profile.Register {
+extension ARM.AProfile.Register {
 
     public struct System: RawRepresentable, Sendable, Hashable {
         public let rawValue: Int32
@@ -9,7 +9,7 @@ extension ARM.A.Profile.Register {
     }
 }
 
-extension ARM.A.Profile.Register.System {
+extension ARM.AProfile.Register.System {
 
     public static let frequency = Self(rawValue: 0)
 
