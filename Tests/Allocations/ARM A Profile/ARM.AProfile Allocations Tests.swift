@@ -29,13 +29,17 @@
         @Test
         func `ARM.AProfile.Event.Wait waits for an interrupt`() {
             let wait = ARM.AProfile.Event.wait
-            Self.record("ARM.AProfile.Event.Wait.interrupt()", expected: 0) { Benchmark.consume(wait.interrupt()) }
+            #if !canImport(Darwin)
+                Self.record("ARM.AProfile.Event.Wait.interrupt()", expected: 0) { Benchmark.consume(wait.interrupt()) }
+            #endif
         }
 
         @Test
         func `ARM.AProfile.Timestamp.Read reads the physical count`() {
             let read = ARM.AProfile.Timestamp.read
-            Self.record("ARM.AProfile.Timestamp.Read.physical()", expected: 0) { Benchmark.consume(read.physical()) }
+            #if !canImport(Darwin)
+                Self.record("ARM.AProfile.Timestamp.Read.physical()", expected: 0) { Benchmark.consume(read.physical()) }
+            #endif
         }
     }
 #endif

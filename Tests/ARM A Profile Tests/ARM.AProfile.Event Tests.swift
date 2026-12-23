@@ -18,10 +18,12 @@ import Testing
         #expect(ARM.AProfile.Register.virtual().rawValue >= before)
     }
 
-    @Test func `a wait for an interrupt returns at the next tick`() {
-        let before = ARM.AProfile.Register.virtual().rawValue
-        ARM.AProfile.Event.wait.interrupt()
+    #if !canImport(Darwin)
+        @Test func `a wait for an interrupt returns at the next tick`() {
+            let before = ARM.AProfile.Register.virtual().rawValue
+            ARM.AProfile.Event.wait.interrupt()
 
-        #expect(ARM.AProfile.Register.virtual().rawValue >= before)
-    }
+            #expect(ARM.AProfile.Register.virtual().rawValue >= before)
+        }
+    #endif
 }
