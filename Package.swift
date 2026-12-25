@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/arm", branch: "main"),
+        .package(url: "https://github.com/rule-codes/arm-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
     ],
@@ -30,7 +30,7 @@ let package = Package(
         .target(
             name: "ARM A Profile",
             dependencies: [
-                .product(name: "ARM", package: "arm"),
+                .product(name: "ARM", package: "arm-publications"),
                 .target(name: "ARM Shims"),
                 .product(name: "CPU", package: "cpu"),
                 .product(name: "Binary", package: "binary"),
