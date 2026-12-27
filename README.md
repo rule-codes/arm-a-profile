@@ -1,5 +1,7 @@
 # arm-a-profile
 
+Not affiliated with or endorsed by Arm.
+
 Use this package when you need instructions that only ARM processors have: reading the generic timer's frequency and its physical and virtual counters, and the event instructions WFE, WFI, SEV and SEVL for low-power waiting between cores.
 
 Class: standard.

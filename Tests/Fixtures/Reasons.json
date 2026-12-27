@@ -1,0 +1,72 @@
+[
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Send.swift callAsFunction unseen",
+    "digest": "9375865df7a36dc8-1d39afbca1421425",
+    "claim": "safe",
+    "reason": "swift_arm_event_send_v1 in Sources/ARM Shims/shim.c takes no argument and holds one instruction, SEV, which every exception level may execute; without an ARM processor its body is empty.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Send.swift local unseen",
+    "digest": "f2f803e8c18fe6d6-1d39afbca1421425",
+    "claim": "safe",
+    "reason": "swift_arm_event_send_local_v1 in Sources/ARM Shims/shim.c takes no argument and holds one instruction, SEVL, or SEV on 32-bit ARM, which every exception level may execute; without an ARM processor its body is empty.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Wait.swift callAsFunction unseen",
+    "digest": "9ecfe97223b1cda6-6e10ea0135fcef05",
+    "claim": "safe",
+    "reason": "swift_arm_event_wait_v1 in Sources/ARM Shims/shim.c takes no argument and holds one instruction, WFE, which ends or is resumed by the system and never stops the process; without an ARM processor its body is empty.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Wait.swift interrupt unseen",
+    "digest": "8125b877bbca148f-6e10ea0135fcef05",
+    "claim": "safe",
+    "reason": "swift_arm_event_wait_interrupt_v1 in Sources/ARM Shims/shim.c takes no argument and leaves WFI out where __APPLE__ or _WIN32 is defined, the systems that may stop a process for it; Linux skips the instruction for a process, and without an ARM processor the body is empty.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Register.swift frequency unseen",
+    "digest": "ca65a969538e549d-f5e288f5e1382795",
+    "claim": "safe",
+    "reason": "swift_arm_register_read_v1 in Sources/ARM Shims/shim.c answers every number: System.frequency is 0, whose case reads CNTFRQ, a register that systems let a process read; any number without a case gives 0, as does a machine without an ARM processor.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Register.swift virtual unseen",
+    "digest": "88924abc8fc65583-b39ccf200a5fb8d7",
+    "claim": "safe",
+    "reason": "swift_arm_register_read_v1 in Sources/ARM Shims/shim.c answers every number: System.virtual is 2, whose case reads CNTVCT, the counter that systems let a process read; any number without a case gives 0, as does a machine without an ARM processor.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Send.swift ARM.AProfile.Event.Send.callAsFunction call",
+    "digest": "056d8d3657110eb8",
+    "claim": "unnoticeable",
+    "reason": "SEV gives no value and changes no register. Without it a WFE elsewhere ends at the next event the system sends, so only the time of a wait changes, and without an ARM processor the shim does nothing.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Send.swift ARM.AProfile.Event.Send.local call",
+    "digest": "fb1de733c04f4289",
+    "claim": "unnoticeable",
+    "reason": "SEVL gives no value and changes no register. Without it the next WFE of this processor ends at the next event the system sends, so only the time of that wait changes, and without an ARM processor the shim does nothing.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Wait.swift ARM.AProfile.Event.Wait.callAsFunction call",
+    "digest": "daed857d10c5521f",
+    "claim": "unnoticeable",
+    "reason": "WFE is a hint that a processor may end at once: a caller tests its own condition again after it. Without it the caller goes on sooner, which changes only the time and the power used.",
+    "writer": 10012
+  },
+  {
+    "place": "Sources/ARM A Profile/ARM.AProfile.Event.Wait.swift ARM.AProfile.Event.Wait.interrupt call",
+    "digest": "6e5bb19564142122",
+    "claim": "unnoticeable",
+    "reason": "WFI is a hint that a processor may end at once: a caller tests its own condition again after it. Without it the caller goes on sooner, which changes only the time and the power used.",
+    "writer": 10012
+  }
+]

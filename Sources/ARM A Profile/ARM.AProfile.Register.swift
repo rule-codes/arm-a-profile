@@ -13,8 +13,12 @@ extension ARM.AProfile.Register {
     }
 
     @inline(always)
-    public static func physical() -> ARM.AProfile.Counter.Value {
-        .init(swift_arm_register_read_v1(System.physical.rawValue))
+    public static func physical() -> ARM.AProfile.Counter.Value? {
+        #if os(none) && (arch(arm64) || arch(arm))
+            .init(swift_arm_register_read_v1(System.physical.rawValue))
+        #else
+            nil
+        #endif
     }
 
     @inline(always)

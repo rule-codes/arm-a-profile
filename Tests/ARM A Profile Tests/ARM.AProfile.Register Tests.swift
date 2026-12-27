@@ -8,32 +8,20 @@ import Testing
             #expect(ARM.AProfile.Register.frequency().rawValue > 0)
         }
 
-        @Test func `the counter registers do not run backwards`() {
-            #if !canImport(Darwin)
-                let physical = ARM.AProfile.Register.physical().rawValue
-                #expect(ARM.AProfile.Register.physical().rawValue >= physical)
-            #endif
+        @Test func `the virtual counter register does not run backwards`() {
             let virtual = ARM.AProfile.Register.virtual().rawValue
 
             #expect(ARM.AProfile.Register.virtual().rawValue >= virtual)
         }
-
-        #if !canImport(Darwin)
-            @Test func `the physical timestamp does not run backwards`() {
-                let first = ARM.AProfile.Timestamp.read.physical()
-
-                #expect(ARM.AProfile.Timestamp.read.physical().rawValue >= first.rawValue)
-            }
-        #endif
     #else
         @Test func `without ARM every counter register reads zero`() {
             #expect(ARM.AProfile.Register.frequency().rawValue == 0)
-            #expect(ARM.AProfile.Register.physical().rawValue == 0)
             #expect(ARM.AProfile.Register.virtual().rawValue == 0)
         }
-
-        @Test func `without ARM the physical timestamp reads zero`() {
-            #expect(ARM.AProfile.Timestamp.read.physical() == CPU.Timestamp(0))
-        }
     #endif
+
+    @Test func `a process of an operating system gets no physical counter and is not stopped`() {
+        #expect(ARM.AProfile.Register.physical() == nil)
+        #expect(ARM.AProfile.Timestamp.read.physical() == nil)
+    }
 }

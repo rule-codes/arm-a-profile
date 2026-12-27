@@ -54,7 +54,7 @@ void swift_arm_event_wait_v1(void) {
 }
 
 void swift_arm_event_wait_interrupt_v1(void) {
-#if SWIFT_ARM64 || SWIFT_ARM32
+#if (SWIFT_ARM64 || SWIFT_ARM32) && !defined(__APPLE__) && !defined(_WIN32)
     __asm__ __volatile__("wfi" ::: "memory");
 #else
 
